@@ -120,4 +120,21 @@ jobs:
         with:
           name: MemeDeliveryIndia-Android-APK
           path: build/MemeDeliveryIndia-debug.apk
+          compression-level: 0
           retention-days: 30
+
+      - name: Publish Direct APK to Releases
+        if: steps.check.outputs.has_project == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          BUILD_TIME=$(date -u '+%Y-%m-%d %H:%M UTC')
+          if gh release view latest-apk >/dev/null 2>&1; then
+            gh release upload latest-apk build/MemeDeliveryIndia-debug.apk --clobber
+            gh release edit latest-apk --notes "Direct Android APK download (no ZIP needed). Updated: ${BUILD_TIME}"
+          else
+            gh release create latest-apk build/MemeDeliveryIndia-debug.apk \
+              --title "Latest Debug APK" \
+              --notes "Direct Android APK download (no ZIP needed). Updated: ${BUILD_TIME}" \
+              --latest
+          fi
