@@ -1,0 +1,60 @@
+{
+  "version": 1,
+  "bikes": [
+    {
+      "id": "commuter_100",
+      "name": "Desi Splendor-X",
+      "category": "basic_delivery",
+      "price": 0,
+      "max_speed_kmh": 85,
+      "acceleration": 22.0,
+      "braking": 34.0,
+      "lean_angle": 30.0,
+      "durability": 100
+    },
+    {
+      "id": "street_sport_200",
+      "name": "Pulsar-ish Fury 200",
+      "category": "sports",
+      "price": 2500,
+      "max_speed_kmh": 125,
+      "acceleration": 32.0,
+      "braking": 42.0,
+      "lean_angle": 38.0,
+      "durability": 110
+    },
+    {
+      "id": "cruiser_350",
+      "name": "Dug-Dug Classic 350",
+      "category": "heavy",
+      "price": 4500,
+      "max_speed_kmh": 115,
+      "acceleration": 26.0,
+      "braking": 36.0,
+      "lean_angle": 27.0,
+      "durability": 160
+    },
+    {
+      "id": "superbike_1000",
+      "name": "Dhoom Hyper-R",
+      "category": "premium_superbike",
+      "price": 12000,
+      "max_speed_kmh": 185,
+      "acceleration": 48.0,
+      "braking": 55.0,
+      "lean_angle": 45.0,
+      "durability": 125
+    },
+    {
+      "id": "meme_rocket_chappal",
+      "name": "Sutli Turbo Scooter",
+      "category": "meme_special",
+      "price": 8000,
+      "max_speed_kmh": 150,
+      "acceleration": 44.0,
+      "braking": 38.0,
+      "lean_angle": 40.0,
+      "durability": 140
+    }
+  ]
+}

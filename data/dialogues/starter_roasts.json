@@ -1,0 +1,94 @@
+{
+  "pack_id": "m1_starter_roasts",
+  "version": 1,
+  "entries": [
+    {
+      "id": "cid_01",
+      "speaker": "Inspector Pradyuman-ji",
+      "context": "cid_stop",
+      "tier": 0,
+      "lines": {
+        "hinglish": "Ruko! Is delivery box mein kuch toh gadbad hai... samose thande kyun hain?!",
+        "hindi": "रुको! इस डिलीवरी बॉक्स में कुछ तो गड़बड़ है... समोसे ठंडे क्यों हैं?!",
+        "english": "Halt! Something is definitely fishy inside this parcel... why are the samosas cold?!"
+      }
+    },
+    {
+      "id": "cid_02",
+      "speaker": "Officer Tod-Fod",
+      "context": "cid_door",
+      "tier": 0,
+      "lines": {
+        "hinglish": "Darwaza nahi khul raha? Hato bhai, aaj bell nahi seedha kundi tootegi!",
+        "hindi": "दरवाज़ा नहीं खुल रहा? हटो भाई, आज बेल नहीं सीधा कुंडी टूटेगी!",
+        "english": "Door won't open? Step aside, we are skipping the doorbell today!"
+      }
+    },
+    {
+      "id": "late_01",
+      "speaker": "Hungry Customer",
+      "context": "late_delivery",
+      "tier": 0,
+      "lines": {
+        "hinglish": "Bhai, tera GPS bhi tujhe Google pe dhoond raha hai!",
+        "hindi": "भाई, तेरा GPS भी तुझे गूगल पर ढूंढ रहा है!",
+        "english": "Bro, even your own GPS is Googling your location!"
+      }
+    },
+    {
+      "id": "slow_01",
+      "speaker": "Auto Wala Chacha",
+      "context": "slow_driving",
+      "tier": 1,
+      "lines": {
+        "hinglish": "Abe bhai, delivery kar raha hai ya sheher ka sightseeing picnic?!",
+        "hindi": "अबे भाई, डिलीवरी कर रहा है या शहर का पिकनिक मना रहा है?!",
+        "english": "Oi bro, are you delivering a parcel or doing a city sightseeing tour?!"
+      }
+    },
+    {
+      "id": "slow_02",
+      "speaker": "Impatient Uncle",
+      "context": "slow_driving",
+      "tier": 1,
+      "lines": {
+        "hinglish": "Itni slow bike chalayega toh cycle wala bhi overtake karke sharma dega!",
+        "hindi": "इतनी धीमी बाइक चलाएगा तो साइकिल वाला भी ओवरटेक कर देगा!",
+        "english": "Ride any slower and even a bicycle will overtake you out of pity!"
+      }
+    },
+    {
+      "id": "crash_01",
+      "speaker": "Street Biker",
+      "context": "collision",
+      "tier": 1,
+      "lines": {
+        "hinglish": "Oye hero! Road tere chacha ka hai kya? Mirror dekh ke mod!",
+        "hindi": "ओए हीरो! रोड तेरे चाचा का है क्या? शीशा देख के मोड़!",
+        "english": "Hey hero! Does your uncle own this road? Check your mirrors!"
+      }
+    },
+    {
+      "id": "uncensored_01",
+      "speaker": "Furious Food Customer",
+      "context": "late_delivery",
+      "tier": 2,
+      "lines": {
+        "hinglish": "Abey saale, biryani order ki thi ya agle janam ka prasad?! Jaldi utar bike se!",
+        "hindi": "अबे साले, बिरयानी ऑर्डर की थी या अगले जन्म का प्रसाद?! जल्दी उतर बाइक से!",
+        "english": "Damn it, I ordered biryani, not a meal for my next lifetime! Get off that bike!"
+      }
+    },
+    {
+      "id": "uncensored_02",
+      "speaker": "Angry Traffic Rider",
+      "context": "collision",
+      "tier": 2,
+      "lines": {
+        "hinglish": "Kya bakwaas chala raha hai be?! Brake tere baap ne ghar pe rakh liye the kya?",
+        "hindi": "क्या बकवास चला रहा है बे?! ब्रेक घर पर रख आया था क्या?",
+        "english": "What kind of nonsense riding is this?! Did you leave your brakes at home?!"
+      }
+    }
+  ]
+}

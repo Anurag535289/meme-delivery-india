@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FF6B00"/>
+      <stop offset="100%" stop-color="#D90429"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="96" fill="url(#bg)"/>
+  <circle cx="256" cy="240" r="145" fill="#1B1B2F"/>
+  <path d="M136 250 C136 165, 376 165, 376 250 L356 285 L156 285 Z" fill="#FFD166"/>
+  <rect x="190" y="205" width="165" height="55" rx="22" fill="#00F5D4"/>
+  <rect x="165" y="325" width="182" height="44" rx="14" fill="#FFFFFF"/>
+  <text x="256" y="356" font-family="sans-serif" font-size="30" font-weight="bold" text-anchor="middle" fill="#1B1B2F">MEME DEL</text>
+</svg>

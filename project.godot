@@ -1,0 +1,67 @@
+; Engine configuration file.
+; Project: MEME DELIVERY INDIA (Milestone 1 - Foundation)
+
+config_version=5
+
+[application]
+
+config/name="Meme Delivery India"
+config/description="3D Indian Motorcycle Delivery Game with CID Parody & Desi Comedy"
+config/version="0.1.0-m1"
+run/main_scene="res://scenes/boot/boot.tscn"
+config/features=PackedStringArray("4.3", "Mobile")
+config/icon="res://assets/icon/icon.svg"
+
+[autoload]
+
+SaveManager="*res://scripts/core/save_manager.gd"
+GameManager="*res://scripts/core/game_manager.gd"
+GraphicsManager="*res://scripts/optimization/graphics_manager.gd"
+MemeDialogueManager="*res://scripts/meme_system/meme_dialogue_manager.gd"
+
+[display]
+
+window/size/viewport_width=1280
+window/size/viewport_height=720
+window/stretch/mode="canvas_items"
+window/stretch/aspect="expand"
+window/handheld/orientation=0
+
+[input]
+
+steer_left={
+"deadzone": 0.2,
+"events": []
+}
+steer_right={
+"deadzone": 0.2,
+"events": []
+}
+accelerate={
+"deadzone": 0.2,
+"events": []
+}
+brake={
+"deadzone": 0.2,
+"events": []
+}
+boost={
+"deadzone": 0.2,
+"events": []
+}
+pause_game={
+"deadzone": 0.2,
+"events": []
+}
+
+[input_devices]
+
+pointing/emulate_touch_from_mouse=true
+
+[rendering]
+
+renderer/rendering_method="mobile"
+renderer/rendering_method.mobile="mobile"
+textures/vram_compression/import_etc2_astc=true
+lights_and_shadows/directional_shadow/size=2048
+anti_aliasing/quality/msaa_3d=1

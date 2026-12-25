@@ -1,0 +1,6 @@
+AssetName,Category,Purpose,Source,License,Status
+icon.svg,UI,App Launcher Icon,Original SVG generated for project,Project Original,Included_M1
+starter_roasts.json,Data,Modular 3-tier Hindi/Hinglish/English parody dialogue,Original writing,Project Original,Included_M1
+starter_bikes.json,Data,5 motorcycle category stats,Original config,Project Original,Included_M1
+CommuterBike_3D,Vehicle,Playable starter delivery motorcycle,Planned M2 (Original / CC0),TBD_M2,Pending_M2
+District01_MarketPack,Environment,Traditional Indian Market buildings & props,Planned M3 (Original / CC0),TBD_M3,Pending_M3

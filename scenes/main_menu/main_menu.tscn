@@ -1,0 +1,194 @@
+[gd_scene load_steps=11 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/main_menu_controller.gd" id="1_menu"]
+
+[sub_resource type="ProceduralSkyMaterial" id="SkyMat_1"]
+sky_top_color = Color(0.05, 0.07, 0.18, 1)
+sky_horizon_color = Color(0.24, 0.14, 0.28, 1)
+ground_bottom_color = Color(0.06, 0.06, 0.09, 1)
+ground_horizon_color = Color(0.18, 0.12, 0.2, 1)
+
+[sub_resource type="Sky" id="Sky_1"]
+sky_material = SubResource("SkyMat_1")
+
+[sub_resource type="Environment" id="Env_1"]
+background_mode = 2
+sky = SubResource("Sky_1")
+ambient_light_source = 3
+ambient_light_energy = 0.55
+tonemap_mode = 2
+glow_enabled = true
+glow_intensity = 0.7
+
+[sub_resource type="PlaneMesh" id="RoadMesh_1"]
+size = Vector2(20, 80)
+
+[sub_resource type="StandardMaterial3D" id="RoadMat_1"]
+albedo_color = Color(0.12, 0.13, 0.16, 1)
+roughness = 0.35
+metallic = 0.1
+
+[sub_resource type="BoxMesh" id="BuildingMesh_1"]
+size = Vector3(6, 12, 6)
+
+[sub_resource type="StandardMaterial3D" id="BuildingMat_1"]
+albedo_color = Color(0.85, 0.42, 0.24, 1)
+roughness = 0.8
+
+[sub_resource type="StandardMaterial3D" id="BuildingMat_2"]
+albedo_color = Color(0.16, 0.58, 0.64, 1)
+roughness = 0.75
+
+[sub_resource type="BoxMesh" id="NeonSignMesh_1"]
+size = Vector3(4.5, 1.2, 0.3)
+
+[node name="MainMenu" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_menu")
+
+[node name="Backdrop3D" type="Node3D" parent="."]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="Backdrop3D"]
+environment = SubResource("Env_1")
+
+[node name="SunLight" type="DirectionalLight3D" parent="Backdrop3D"]
+transform = Transform3D(0.866, -0.353, 0.353, 0, 0.707, 0.707, -0.5, -0.612, 0.612, 0, 12, 0)
+light_color = Color(1, 0.82, 0.65, 1)
+light_energy = 1.2
+shadow_enabled = true
+
+[node name="StreetRoad" type="MeshInstance3D" parent="Backdrop3D"]
+mesh = SubResource("RoadMesh_1")
+surface_material_override/0 = SubResource("RoadMat_1")
+
+[node name="ShopLeft" type="MeshInstance3D" parent="Backdrop3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13, 6, -6)
+mesh = SubResource("BuildingMesh_1")
+surface_material_override/0 = SubResource("BuildingMat_1")
+
+[node name="ShopRight" type="MeshInstance3D" parent="Backdrop3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13, 6, -10)
+mesh = SubResource("BuildingMesh_1")
+surface_material_override/0 = SubResource("BuildingMat_2")
+
+[node name="StreetSign" type="MeshInstance3D" parent="Backdrop3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5.5, -14)
+mesh = SubResource("NeonSignMesh_1")
+
+[node name="StreetLamp1" type="OmniLight3D" parent="Backdrop3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7, 6, -6)
+light_color = Color(1, 0.75, 0.35, 1)
+light_energy = 4.0
+omni_range = 18.0
+
+[node name="StreetLamp2" type="OmniLight3D" parent="Backdrop3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7, 6, -12)
+light_color = Color(0.2, 0.9, 1, 1)
+light_energy = 3.5
+omni_range = 18.0
+
+[node name="CameraPivot" type="Node3D" parent="Backdrop3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.2, -6)
+
+[node name="Camera3D" type="Camera3D" parent="Backdrop3D/CameraPivot"]
+transform = Transform3D(1, 0, 0, 0, 0.966, 0.258, 0, -0.258, 0.966, 0, 1.5, 11)
+fov = 65.0
+
+[node name="SafeMargin" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 28
+theme_override_constants/margin_top = 24
+theme_override_constants/margin_right = 28
+theme_override_constants/margin_bottom = 24
+
+[node name="TopBar" type="HBoxContainer" parent="SafeMargin"]
+layout_mode = 2
+size_flags_vertical = 0
+
+[node name="TitleBlock" type="VBoxContainer" parent="SafeMargin/TopBar"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="GameTitle" type="Label" parent="SafeMargin/TopBar/TitleBlock"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 38
+text = "MEME DELIVERY: INDIA"
+
+[node name="SubTitle" type="Label" parent="SafeMargin/TopBar/TitleBlock"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+text = "Milestone 1: Android 3D Foundation + Modular Roast Engine"
+
+[node name="DiagnosticsLabel" type="Label" parent="SafeMargin/TopBar"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+text = "FPS: -- | Tier: MEDIUM"
+horizontal_alignment = 2
+
+[node name="RoastPreviewCard" type="PanelContainer" parent="SafeMargin"]
+custom_minimum_size = Vector2(640, 120)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+
+[node name="VBox" type="VBoxContainer" parent="SafeMargin/RoastPreviewCard"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="SpeakerLabel" type="Label" parent="SafeMargin/RoastPreviewCard/VBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+text = "Inspector Pradyuman-ji [CLEAN]"
+horizontal_alignment = 1
+
+[node name="LineLabel" type="Label" parent="SafeMargin/RoastPreviewCard/VBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "\"Loading dialogue...\""
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="BottomPanel" type="PanelContainer" parent="SafeMargin"]
+layout_mode = 2
+size_flags_vertical = 8
+
+[node name="HBox" type="HBoxContainer" parent="SafeMargin/BottomPanel"]
+layout_mode = 2
+theme_override_constants/separation = 12
+alignment = 1
+
+[node name="PlayPlaceholder" type="Button" parent="SafeMargin/BottomPanel/HBox"]
+custom_minimum_size = Vector2(180, 56)
+layout_mode = 2
+disabled = true
+text = "RIDE (Coming M2)"
+
+[node name="GraphicsButton" type="Button" parent="SafeMargin/BottomPanel/HBox"]
+custom_minimum_size = Vector2(160, 56)
+layout_mode = 2
+text = "GFX: MEDIUM"
+
+[node name="HumorButton" type="Button" parent="SafeMargin/BottomPanel/HBox"]
+custom_minimum_size = Vector2(180, 56)
+layout_mode = 2
+text = "HUMOR: DESI"
+
+[node name="LanguageButton" type="Button" parent="SafeMargin/BottomPanel/HBox"]
+custom_minimum_size = Vector2(160, 56)
+layout_mode = 2
+text = "LANG: HINGLISH"
+
+[node name="TestRoastButton" type="Button" parent="SafeMargin/BottomPanel/HBox"]
+custom_minimum_size = Vector2(180, 56)
+layout_mode = 2
+text = "TEST ROAST LINE"
